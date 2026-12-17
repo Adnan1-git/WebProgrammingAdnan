@@ -8,37 +8,72 @@ require __DIR__ . '/vendor/autoload.php';
 
 if (!file_exists(__DIR__ . '/config/config.php')) {
     http_response_code(500);
-    exit('Missing backend/config/config.php – copy config.example.php to config.php and set your values.');
+    exit('Missing backend/config/config.php - copy config.example.php to config.php and set your values.');
 }
 
-require_once __DIR__ . '/rest/services/CategoryService.php';
-require_once __DIR__ . '/rest/services/ClubService.php';
-require_once __DIR__ . '/rest/services/EventService.php';
-require_once __DIR__ . '/rest/services/RegistrationService.php';
-require_once __DIR__ . '/rest/services/ReviewService.php';
+/* ---------- CORS (frontend and backend are on different origins) ---------- */
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+/* Optional files: if one is missing or broken, it is skipped (and listed on GET /) */
+$skipped = [];
+function load_optional($path)
+{
+    global $skipped;
+    if (!file_exists($path)) {
+        $skipped[] = basename($path) . ' (file does not exist)';
+        return false;
+    }
+    try {
+        require_once $path;
+        return true;
+    } catch (Throwable $e) {
+        $skipped[] = basename($path) . ': ' . $e->getMessage();
+        return false;
+    }
+}
+
+/* ---------- Core files (REQUIRED for login) ---------- */
+require_once __DIR__ . '/utils/exceptions.php';
+require_once __DIR__ . '/utils/Validator.php';
+require_once __DIR__ . '/utils/Logger.php';
+require_once __DIR__ . '/utils/Roles.php';
+
 require_once __DIR__ . '/rest/services/UserService.php';
-require_once __DIR__ . '/rest/services/DashboardService.php';
-require_once __DIR__ . '/rest/services/OpenMeteoService.php';
 require_once __DIR__ . '/rest/services/AuthService.php';
-require_once __DIR__ . '/rest/services/EventServicev2.php';          // week 05 demo routes
-require_once __DIR__ . '/rest/services/OpenMeteoServicev1.php';   // week 06 demo route
+require_once __DIR__ . '/rest/services/EventService.php';
 
-require_once __DIR__ . '/middleware/AuthMiddleware.php';
-require_once __DIR__ . '/middleware/RequestLogMiddleware.php';
-require_once __DIR__ . '/middleware/ErrorMiddleware.php';
 
-// Services: Flight::event_service()->...
-Flight::register('category_service', 'CategoryService');
-Flight::register('club_service', 'ClubService');
-Flight::register('event_service', 'EventService');
-Flight::register('registration_service', 'RegistrationService');
-Flight::register('review_service', 'ReviewService');
+require_once __DIR__ . '/middleware/AuthMiddleWare.php';
+require_once __DIR__ . '/middleware/RequestLogMiddleWare.php';
+require_once __DIR__ . '/middleware/ErrorMiddleWare.php';
+require_once __DIR__ . '/middleware/RoleMiddleware.php';
+
 Flight::register('user_service', 'UserService');
-Flight::register('dashboard_service', 'DashboardService');
-Flight::register('open_meteo_service', 'OpenMeteoService');
 Flight::register('auth_service', 'AuthService');
-Flight::register('event_service_v2', 'EventServicev2');
-Flight::register('open_meteo_service_v1', 'OpenMeteoServicev1');
+
+/* ---------- Other services (optional, skipped if broken) ---------- */
+$services = [
+    'category_service'          => 'CategoryService',
+    'event_service'             => 'EventService',
+    'registration_service'      => 'RegistrationService',
+    'vehicle_service'           => 'VehicleService',
+    'weather_service'           => 'WeatherService',
+    'wishlist_service'          => 'WishlistService',
+    'inquiry_service'           => 'InquiryService',
+    'contact_message_service'   => 'ContactMessageService',
+    'financing_request_service' => 'FinancingRequestService',
+];
+foreach ($services as $name => $class) {
+    if (load_optional(__DIR__ . "/rest/services/$class.php") && class_exists($class)) {
+        Flight::register($name, $class);
+    }
+}
 
 /* ---------- Global middleware ---------- */
 
@@ -55,32 +90,31 @@ Flight::map('notFound', [$error_handler, 'not_found']);
 
 /* ---------- Public routes (no token needed) ---------- */
 
-Flight::route('GET /', function () {
-    Flight::json(['app' => 'CampusEvents API', 'message' => 'The backend is running.', 'docs' => 'public/v1/docs/']);
+Flight::route('GET /', function () use (&$skipped) {
+    Flight::json([
+        'app' => 'Auto salon Plaza API',
+        'message' => 'The backend is running.',
+        'skipped_files' => $skipped   // debug info, delete this line when everything works
+    ]);
 });
+
 require_once __DIR__ . '/rest/routes/AuthRoutes.php';
 
-// Authentication VERSION 1 – the token is checked by hand INSIDE the route (see the file)
-require_once __DIR__ . '/rest/routes/AuthDemoRoutesv1.php';
+// Public data (catalog, contact form...) - move a line to the protected group if it needs login
+foreach (['VehicleRoutes', 'CategoryRoutes', 'WeatherRoutes', 'ContactMessageRoutes'] as $route) {
+    load_optional(__DIR__ . "/rest/routes/$route.php");
+}
 
-/* ---------- Protected routes – Authentication VERSION 2 (FINAL) ----------
- * AuthMiddleware runs before EVERY route in this group: written once, impossible to forget.
+/* ---------- Protected routes ----------
+ * AuthMiddleware runs before EVERY route in this group.
  */
 Flight::group('', function () {
-    // week 05 demo versions
-    require_once __DIR__ . '/rest/routes/EventRoutesv1.php';
-    Flight::group('/v2', function () {
-        require __DIR__ . '/rest/routes/EventRoutesv2.php';
-    });
-
-    require_once __DIR__ . '/rest/routes/CategoryRoutes.php';
-    require_once __DIR__ . '/rest/routes/ClubRoutes.php';
-    require_once __DIR__ . '/rest/routes/EventRoutes.php';
-    require_once __DIR__ . '/rest/routes/RegistrationRoutes.php';
-    require_once __DIR__ . '/rest/routes/ReviewRoutes.php';
-    require_once __DIR__ . '/rest/routes/UserRoutes.php';
-    require_once __DIR__ . '/rest/routes/DashboardRoutes.php';
-    require_once __DIR__ . '/rest/routes/WeatherRoutes.php';
+    foreach ([
+        'UserRoutes', 'WishlistRoutes', 'InquiryRoutes', 'FinancingRequestRoutes',
+        'RegistrationRoutes', 'EventRoutes',
+    ] as $route) {
+        load_optional(__DIR__ . "/rest/routes/$route.php");
+    }
 }, [new AuthMiddleware()]);
 
 Flight::start();

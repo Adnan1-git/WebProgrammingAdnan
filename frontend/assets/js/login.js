@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost/WebProgramming milestone1/WebProgrammingAdnan/backend'; // <-- change to your backend base URL
+const API_URL = 'http://localhost/WebProgramming milestone1/WebProgrammingAdnan/backend';
 console.log('login.js loaded');
 /* ---------- token helpers ---------- */
 const Auth = {

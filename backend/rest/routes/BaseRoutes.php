@@ -3,6 +3,12 @@
  * Shared helpers for all route files.
  * Routes only call services; services throw Exception($message, $httpCode).
  */
+
+
+require_once __DIR__ . '/../../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../services/AuthService.php';
+
+
 class BaseRoutes
 {
     /** Runs a service call and returns JSON with the correct HTTP status. */

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../vendor/autoload.php';   // adjust if vendor/ is elsewhere
+require_once __DIR__ . '/../vendor/autoload.php'; // adjust if vendor/ is elsewhere
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 require_once __DIR__ . '/config.php';               // defines API_BASE_URL, DB constants
 
 // DAOs and services

@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/UserService.php';
 require_once __DIR__ . '/../dao/UserDao.php';
 require_once __DIR__ . '/../../utils/Logger.php';
@@ -6,15 +7,9 @@ require_once __DIR__ . '/../../utils/Roles.php';
 require_once __DIR__ . '/../../utils/Totp.php';
 require_once __DIR__ . '/../../config/config.php';
 
-require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../utils/Totp.php';
-
-
-require __DIR__ . '/vendor/autoload.php';
-
-
-
 use Firebase\JWT\JWT;
+
+
 class AuthService
 {
     private $user_service;
@@ -38,7 +33,7 @@ class AuthService
         }
 
         // Rule: everybody who registers is a STUDENT – never trust a "role" sent by the client
-        $data['role'] = Roles::STUDENT;
+        $data['role'] = Roles::EMPLOYEE;
         $user = $this->user_service->add($data);     // validates (also the optional faculty) + hashes the password
 
         Logger::info("REGISTER user={$user['id']} email={$user['email']}");
@@ -181,7 +176,7 @@ class AuthService
                 'last_name' => $claims['family_name'] ?? 'User',
                 'email' => strtolower($claims['email']),
                 'password' => bin2hex(random_bytes(16)) . 'A1',
-                'role' => Roles::STUDENT
+                'role' => Roles::EMPLOYEE
             ]);
             $user = $this->user_dao->get_by_email(strtolower($claims['email']));
             Logger::info("REGISTER (Google SSO) user={$user['id']}");

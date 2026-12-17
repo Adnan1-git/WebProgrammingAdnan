@@ -1,4 +1,14 @@
 <?php
+
+
+require_once __DIR__ . '/../../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../services/AuthService.php';
+
+require_once __DIR__ . '/../../middleware/AuthMiddleWare.php';
+require_once __DIR__ . '/../services/VehicleService.php';
+require_once __DIR__ . '/../services/AuthService.php';   
+
+
 /**
  * PRESENTATION LAYER – authentication
  * register and login are PUBLIC; /auth/me needs a valid token (route-level middleware).
@@ -11,9 +21,17 @@ Flight::route('POST /auth/register', function () {
 
 Flight::route('POST /auth/login', function () {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::auth_service()->login($data));
+    try {
+        Flight::json(Flight::auth_service()->login($data));
+    } catch (Throwable $e) {
+        http_response_code(500);
+        header('Content-Type: application/json');
+        echo json_encode([
+            'debug' => get_class($e) . ': ' . $e->getMessage(),
+            'file' => basename($e->getFile()) . ':' . $e->getLine()
+        ]);
+    }
 });
-
 Flight::route('GET /auth/me', function () {
     Flight::json(Flight::auth_service()->get_profile(Flight::get('user')['id']));
 })->addMiddleware(new AuthMiddleware());
