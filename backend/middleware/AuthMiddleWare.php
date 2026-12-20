@@ -6,15 +6,6 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use Firebase\JWT\ExpiredException;
 
-/**
- * AUTHENTICATION middleware – "who are you?"
- *
- * Registered on a route or a group:  ->addMiddleware(new AuthMiddleware())
- * FlightPHP calls before() BEFORE the route function runs.
- *
- *  - no token / invalid token / expired token -> 401 (UnauthorizedException)
- *  - valid token -> the user from the token is stored in Flight::get('user')
- */
 class AuthMiddleware
 {
     public function before($params)

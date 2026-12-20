@@ -1,0 +1,19 @@
+<section class="weather-view">
+  <h2>Vrijeme</h2>
+  <p>Unesite grad da vidite trenutnu temperaturu.</p>
+
+  <form id="weather-form" class="weather-form">
+    <input id="weather-city" type="text" placeholder="Npr. Sarajevo" required>
+    <button type="submit">Prikaži temperaturu</button>
+  </form>
+
+  <p id="weather-result" class="weather-result"></p>
+</section>
+
+<style>
+  .weather-view { max-width: 480px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 12px; }
+  .weather-form { display: flex; gap: 8px; margin: 16px 0; }
+  .weather-form input { flex: 1; padding: 10px 14px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+  .weather-form button { padding: 10px 18px; border: 0; border-radius: 8px; background: #e0993f; font-weight: 700; cursor: pointer; }
+  .weather-result { font-size: 18px; min-height: 1.5em; }
+</style>

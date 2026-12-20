@@ -1,5 +1,6 @@
 const API_URL = 'http://localhost/WebProgramming milestone1/WebProgrammingAdnan/backend';
 console.log('login.js loaded');
+
 /* ---------- token helpers ---------- */
 const Auth = {
   save(token, user, remember) {
@@ -12,13 +13,39 @@ const Auth = {
   },
   token() { return localStorage.getItem('token') || sessionStorage.getItem('token'); },
   user() {
-    const u = localStorage.getItem('user') || sessionStorage.getItem('user');
-    return u ? JSON.parse(u) : null;
-  },
+  const u = localStorage.getItem('user') || sessionStorage.getItem('user');
+  if (!u || u === 'undefined') return null;
+  try { return JSON.parse(u); } catch { return null; }
+},
   logout() {
     ['token', 'user'].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+    const badge = document.getElementById('role-badge');
+    if (badge) badge.hidden = true;
   }
 };
+
+/* ---------- role display ---------- */
+const ROLE_LABELS = {
+  admin: 'Administrator',
+  employee: 'Zaposlenik',
+  customer: 'Kupac'
+};
+
+function renderRoleBadge() {
+  const badge = document.getElementById('role-badge');
+  if (!badge) return;
+  const user = Auth.user();
+  if (!user || !Auth.token()) {
+    badge.hidden = true;
+    return;
+  }
+  const label = ROLE_LABELS[user.role] ?? user.role;
+  badge.textContent = 'Prijavljeni ste kao: ' + label;
+  badge.className = 'role-badge ' + user.role;
+  badge.hidden = false;
+}
+
+document.addEventListener('DOMContentLoaded', renderRoleBadge);
 
 /* Reusable fetch for protected endpoints (/auth/me, etc.) */
 async function apiFetch(path, options = {}) {
@@ -38,9 +65,6 @@ async function apiFetch(path, options = {}) {
 }
 
 /* ---------- login form ---------- */
-
-console.log('login.js loaded');
-
 document.addEventListener('submit', async (e) => {
   const form = e.target;
   if (form.id !== 'login-form') return;
@@ -94,7 +118,11 @@ document.addEventListener('submit', async (e) => {
 
     const remember = form.elements['zapamti'] ? form.elements['zapamti'].checked : false;
     Auth.save(data.token, data.user, remember);
-    notify('Uspješna prijava! Preusmjeravanje...', 'success');
+
+    const roleLabel = ROLE_LABELS[data.user.role] ?? data.user.role;
+    notify(`Uspješna prijava kao ${roleLabel}! Preusmjeravanje...`, 'success');
+    renderRoleBadge();
+
     setTimeout(() => { window.location.hash = '#pocetna'; }, 1200);
   } catch (err) {
     console.error(err);
@@ -105,7 +133,6 @@ document.addEventListener('submit', async (e) => {
     submitBtn.disabled = false;
   }
 });
-
 
 function notify(message, type = 'success') {
   const el = document.createElement('div');

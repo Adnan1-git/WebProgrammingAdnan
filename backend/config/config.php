@@ -40,5 +40,9 @@ class Config
     {
         return 5; // seconds
     }
+}
 
+
+if (!defined('BASE_URL')) {
+    define('BASE_URL', '/WebProgramming%20milestone1/WebProgrammingAdnan');
 }
