@@ -3,7 +3,7 @@ require_once __DIR__ . '/BaseService.php';
 require_once __DIR__ . '/../dao/UserDao.php';
 require_once __DIR__ . '/../dao/RegistrationDao.php';
 require_once __DIR__ . '/../../utils/Validator.php';
-// require_once for Roles too, if it lives in its own file
+require_once __DIR__ . '/../../utils/Roles.php';
 
 class UserService extends BaseService
 {
@@ -28,7 +28,7 @@ class UserService extends BaseService
 
     public function add($user)
     {
-        $user['role'] = $user['role'] ?? Roles::STUDENT;
+        $user['role'] = $user['role'] ?? Roles::CUSTOMER; // default role if not provided
         $user = $this->empty_to_null($user, ['faculty']);
         $this->validate($user, false);
         Validator::required($user, ['password']);

@@ -28,12 +28,14 @@ class UserDao extends BaseDao
 
     /** Full row including password hash, used only to check a login. */
     public function get_by_email($email)
-    {
-        return $this->query_unique(
-            "SELECT * FROM users WHERE email = :email",
-            ['email' => $email]
-        );
-    }
+{
+    return $this->query_unique(
+        "SELECT id, email, lozinka AS password, ime AS first_name, prezime AS last_name,
+                role, two_factor_enabled, two_factor_secret
+         FROM users WHERE email = :email",
+        ['email' => $email]
+    );
+}
 
 
 

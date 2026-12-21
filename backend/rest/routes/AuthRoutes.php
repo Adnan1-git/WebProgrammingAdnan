@@ -20,16 +20,13 @@ Flight::route('POST /auth/register', function () {
 });
 
 Flight::route('POST /auth/login', function () {
-    $data = Flight::request()->data->getData();
     try {
-        Flight::json(Flight::auth_service()->login($data));
+        Flight::json(Flight::auth_service()->login(Flight::request()->data->getData()));
     } catch (Throwable $e) {
-        http_response_code(500);
-        header('Content-Type: application/json');
-        echo json_encode([
-            'debug' => get_class($e) . ': ' . $e->getMessage(),
-            'file' => basename($e->getFile()) . ':' . $e->getLine()
-        ]);
+        Flight::json([
+            'error' => get_class($e) . ': ' . $e->getMessage()
+                . ' @ ' . basename($e->getFile()) . ':' . $e->getLine()
+        ], 500);
     }
 });
 Flight::route('GET /auth/me', function () {

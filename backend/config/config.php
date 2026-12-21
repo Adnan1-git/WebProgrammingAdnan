@@ -15,6 +15,13 @@ class Config
     }
 
 
+
+    /** Long random string (at least 32 characters). Anybody who knows it can create valid tokens! */
+    public static function JWT_SECRET()     { return self::get_env('JWT_SECRET', 'I love javascript and do some coding by heart!'); }
+    /** How long a token is valid, in seconds (default: 24 hours). */
+    public static function JWT_EXPIRATION() { return self::get_env('JWT_EXPIRATION', 60 * 60 * 24); }
+
+
     public static function API_NINJAS_KEY()
 {
     return getenv('API_NINJAS_KEY') ?: 'PUT_YOUR_KEY_HERE';

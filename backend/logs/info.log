@@ -89,3 +89,30 @@
 [2026-12-20 15:37:23] INFO GET /rest/weather 404 user=- role=- 2ms
 [2026-12-20 15:53:29] INFO POST /auth/login 200 user=- role=- 6ms
 [2026-12-20 15:53:56] INFO GET /rest/weather 404 user=- role=- 3ms
+[2026-12-21 20:52:36] INFO POST /auth/login 200 user=- role=- 5ms
+[2026-12-21 20:57:02] INFO POST /auth/login 200 user=- role=- 20ms
+[2026-12-21 20:57:59] INFO POST /auth/login 200 user=- role=- 20ms
+[2026-12-21 21:01:05] INFO POST /auth/login 200 user=- role=- 6ms
+[2026-12-21 21:02:05] INFO POST /auth/login 200 user=- role=- 38ms
+[2026-12-21 21:09:48] INFO POST /auth/login 500 user=- role=- 16ms
+[2026-12-21 21:12:44] INFO POST /auth/login 500 user=- role=- 6ms
+[2026-12-21 21:13:18] INFO POST /auth/login 500 user=- role=- 4ms
+[2026-12-21 21:14:04] INFO POST /auth/login 500 user=- role=- 5ms
+[2026-12-21 21:15:18] INFO POST /auth/login 500 user=- role=- 4ms
+[2026-12-21 21:16:34] INFO POST /auth/login 500 user=- role=- 7ms
+[2026-12-21 21:16:47] INFO POST /auth/login 500 user=- role=- 4ms
+[2026-12-21 21:17:13] INFO POST /auth/login 500 user=- role=- 3ms
+[2026-12-21 21:19:24] INFO POST /auth/login 500 user=- role=- 4ms
+[2026-12-21 21:21:47] INFO LOGIN user=4 role=customer
+[2026-12-21 21:21:47] INFO POST /auth/login 500 user=- role=- 102ms
+[2026-12-21 21:22:49] INFO LOGIN user=4 role=customer
+[2026-12-21 21:22:49] INFO POST /auth/login 200 user=- role=- 94ms
+[2026-12-21 21:24:59] INFO POST /auth/login 500 user=- role=- 78ms
+[2026-12-21 21:25:18] INFO LOGIN user=4 role=customer
+[2026-12-21 21:25:18] INFO POST /auth/login 200 user=- role=- 85ms
+[2026-12-21 21:25:47] INFO LOGIN user=4 role=customer
+[2026-12-21 21:25:47] INFO POST /auth/login 200 user=- role=- 82ms
+[2026-12-21 21:43:36] INFO LOGIN user=4 role=customer
+[2026-12-21 21:43:36] INFO POST /auth/login 200 user=- role=- 130ms
+[2026-12-21 22:09:57] INFO LOGIN user=4 role=customer
+[2026-12-21 22:09:57] INFO POST /auth/login 200 user=- role=- 164ms
