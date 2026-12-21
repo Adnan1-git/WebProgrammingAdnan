@@ -4,11 +4,11 @@
  */
 class Roles
 {
-    const ADMIN = 'admin';
-    const STUDENT = 'student';
-
+     const CUSTOMER = 'customer';
+    const EMPLOYEE = 'employee';
+    const ADMIN    = 'admin';
     public static function all()
     {
-        return [self::ADMIN, self::STUDENT];
+        return [self::ADMIN, self::EMPLOYEE, self::CUSTOMER];
     }
 }

@@ -1,0 +1,6 @@
+[2026-12-17 21:00:32] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)
+[2026-12-17 21:00:36] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)
+[2026-12-17 21:00:37] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)
+[2026-12-17 21:00:37] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)
+[2026-12-17 21:00:58] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)
+[2026-12-17 21:04:23] ERROR POST /auth/login 500 user=- role=- ErrorException: Undefined array key "password" (AuthService.php:53)

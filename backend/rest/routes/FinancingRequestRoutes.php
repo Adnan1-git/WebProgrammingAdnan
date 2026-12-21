@@ -1,6 +1,15 @@
 <?php
+
+
+require_once __DIR__ . '/../../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../services/AuthService.php';
+
+
+
 require_once __DIR__ . '/BaseRoutes.php';
-require_once __DIR__ . '/../rest/services/FinancingRequestService.php';
+require_once __DIR__ . '/../services/FinancingRequestService.php';
+require_once __DIR__ . '/../services/VehicleService.php';
+
 
 /**
  * @OA\Get(

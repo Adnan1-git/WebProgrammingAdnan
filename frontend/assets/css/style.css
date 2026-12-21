@@ -29,6 +29,14 @@
     border-radius: 12px 12px 0 0;
 }
 
+
+.car img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 .car-image img {
     width: 50%;
     height: 50%;
