@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/BaseDao.php';
-
+require_once __DIR__ . '/../dao/RegistrationDao.php';  
 class EventDao extends BaseDao
 {
     public function __construct()

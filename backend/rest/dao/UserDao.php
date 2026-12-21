@@ -35,6 +35,9 @@ class UserDao extends BaseDao
         );
     }
 
+
+
+
     /** Number of users with a given role (user or admin). */
     public function count_by_role($role)
     {
@@ -43,4 +46,10 @@ class UserDao extends BaseDao
             ['role' => $role]
         )['total'];
     }
+
+
+    public function get_for_login($email)
+{
+    return $this->query_unique("SELECT * FROM users WHERE email = :email", ['email' => $email]);
+}
 }

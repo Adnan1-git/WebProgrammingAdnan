@@ -1,5 +1,10 @@
 <?php
+
+require_once __DIR__ . '/../../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../services/AuthService.php';
+
 require_once __DIR__ . '/../services/WeatherService.php';
+require_once __DIR__ . '/../services/VehicleService.php';
 
 Flight::route('GET /weather', function () {
     $city = trim((string) (Flight::request()->query['city'] ?? ''));
